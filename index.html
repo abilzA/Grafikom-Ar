@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Face AR - Fixed</title>
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-face-aframe.prod.js"></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; background: black; font-family: Arial, sans-serif; }
+    .title { position: fixed; top: 15px; left: 15px; z-index: 999; color: white; background: rgba(0, 0, 0, 0.7); padding: 12px 16px; border-radius: 12px; font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+<div class="title">
+  🎩 TikTok Face AR - Wizard Hat Filter
+</div>
+
+<a-scene
+  mindar-face
+  embedded
+  color-space="sRGB"
+  renderer="colorManagement: true;"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false"
+  gltf-model="timeout: 0" 
+>
+  
+  <a-assets>
+    <a-asset-item id="myCar" src="./Wizard hat.glb"></a-asset-item>
+  </a-assets>
+
+  <a-camera active="true" look-controls="enabled: false" position="0 0 0"></a-camera>
+
+  <a-light type="ambient" intensity="1.5"></a-light>
+  <a-light type="directional" intensity="1.5" position="0 4 2"></a-light>
+
+  <a-entity mindar-face-target="anchorIndex: 168">
+
+    <a-gltf-model
+      src="#myCar"
+      position="0 0.2 0.0" 
+      rotation="0 0 0"
+      scale="0.40 0.40 0.40"
+    ></a-gltf-model>
+
+  </a-entity>
+
+</a-scene>
+
+</body>
+</html>
